@@ -123,7 +123,7 @@ namespace JuegoDeRafa {
 			if (e->KeyCode == Keys::Up || e->KeyCode == Keys::W)	teclaPresionada = Arriba;
 			if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A)	teclaPresionada = Izquierda;
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) teclaPresionada = Derecha;
-			if (e->KeyCode == Keys::Space);
+			if (e->KeyCode == Keys::Space) juegoGestor->atacarSoldierAnimacion(teclaPresionada, soldierAtacando->Width, soldierAtacando->Height);
 		};
 
 		private: System::Void FrmGame_keyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {

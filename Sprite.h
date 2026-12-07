@@ -1,10 +1,12 @@
 #pragma once
 using namespace System::Drawing;
 
+enum Direccion { Ninguno, Arriba, Abajo, Derecha, Izquierda };
+
 class Sprite{
 public:
-	Sprite(int Rows, int Columns, int widthSpriteSheet, int heightSpriteSheet, int Scale) :
-		x(0), y(0),
+	Sprite(int x, int y, int Rows, int Columns, int widthSpriteSheet, int heightSpriteSheet, int Scale) :
+		x(y), y(y),
 		indexX(0), indexY(0),
 		widthFrame(widthSpriteSheet / Columns),
 		heightFrame(heightSpriteSheet / Rows),
@@ -14,7 +16,7 @@ public:
 
 	int getX() { return this->x; };
 	int getY() { return this->y; };
-
+	int getScale() { return this->scale; };
 
 	void dibujar(Graphics^ g, Bitmap^ imagen) {
 		Rectangle recorte(indexX * widthFrame, indexY * heightFrame, widthFrame, heightFrame);

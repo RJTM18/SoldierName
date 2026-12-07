@@ -1,12 +1,10 @@
 #pragma once
 #include "Sprite.h"
 
-enum Direccion { Ninguno, Arriba, Abajo, Derecha, Izquierda };
-
 class Soldier : public Sprite{
 public:
 	Soldier(int x, int y, int Speed, int Rows, int Columns, int WidthFrame, int HeightFrame, int Scale) :
-		Sprite(Rows, Columns, WidthFrame, HeightFrame, Scale), Sprite::x(x), y(y), dx(0), dy(0), speed(Speed) {};
+		Sprite(x, y, Rows, Columns, WidthFrame, HeightFrame, Scale), speed(Speed), dx(0), dy(0) {};
 	~Soldier() {};
 
 	void mover(Direccion direccion, int widthScreen, int heightScreen) {

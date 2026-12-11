@@ -6,7 +6,7 @@ enum Direccion { Ninguno, Arriba, Abajo, Derecha, Izquierda };
 class Sprite{
 public:
 	Sprite(int x, int y, int Rows, int Columns, int widthSpriteSheet, int heightSpriteSheet, int Scale) :
-		x(y), y(y),
+		x(x), y(y),
 		indexX(0), indexY(0),
 		widthFrame(widthSpriteSheet / Columns),
 		heightFrame(heightSpriteSheet / Rows),
@@ -16,6 +16,7 @@ public:
 
 	int getX() { return this->x; };
 	int getY() { return this->y; };
+	int getIndexY() { return this->indexY; };
 	int getScale() { return this->scale; };
 
 	void dibujar(Graphics^ g, Bitmap^ imagen) {

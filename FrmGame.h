@@ -111,6 +111,12 @@ namespace JuegoDeRafa {
 			BufferedGraphics^ buffer = BufferedGraphicsManager::Current->Allocate(canvas, pnlSprite->ClientRectangle);
 			buffer->Graphics->DrawImage(fondo, 0, 0, pnlSprite->Width, pnlSprite->Height);
 
+			if (juegoGestor->soldierAtacandoExiste()) {
+				juegoGestor->dibujarSoldierAtacando(buffer->Graphics, soldierAtacando);
+				juegoGestor->actualizarAtaque();
+			}
+			else { juegoGestor->dibujarSoldier(buffer->Graphics, soldierCaminando); }
+
 			juegoGestor->dibujarSoldier(buffer->Graphics, soldierCaminando);
 			buffer->Render(canvas);
 
@@ -123,7 +129,7 @@ namespace JuegoDeRafa {
 			if (e->KeyCode == Keys::Up || e->KeyCode == Keys::W)	teclaPresionada = Arriba;
 			if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A)	teclaPresionada = Izquierda;
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) teclaPresionada = Derecha;
-			if (e->KeyCode == Keys::Space) juegoGestor->atacarSoldierAnimacion(teclaPresionada, soldierAtacando->Width, soldierAtacando->Height);
+			if (e->KeyCode == Keys::Space) juegoGestor->atacarSoldierAnimacion(soldierAtacando->Width, soldierAtacando->Height);
 		};
 
 		private: System::Void FrmGame_keyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {

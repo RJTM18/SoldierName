@@ -4,9 +4,11 @@
 
 class JuegoGestor {
 public:
-	JuegoGestor(int widthScreen, int heightScreen) : widthScreen(widthScreen), heightScreen(heightScreen), soldier(nullptr) {};
+	JuegoGestor(int widthScreen, int heightScreen) : widthScreen(widthScreen), heightScreen(heightScreen), 
+		soldier(nullptr), soldierAtacando(nullptr) {};
 	~JuegoGestor() {
 		delete soldier;
+		delete soldierAtacando;
 	};
 
 	void crearSoldier(int x, int y, int Speed, int Rows, int Columns, int WidthSpriteSheet, int HeightSpriteSheet, int Scale) {
@@ -19,43 +21,50 @@ public:
 	// así no estaría acumulando. Básicamente, sería el inicio y el final que activa en ese botón.
 	
 	SoldierAtacando* crearSoldadoAtacando(int WidthSpriteSheet, int HeightSpriteSheet) {
-		SoldierAtacando* soldierAtaque = new SoldierAtacando(
-			soldier->getX(),
-			soldier->getY(),
-			/* rows */ 4,
-			/* columns */ 6,
-			WidthSpriteSheet,
-			HeightSpriteSheet,
-			soldier->getScale()
-		);
-
-		return soldierAtaque;
+		return new SoldierAtacando(
+			soldier->getX(), 
+			soldier->getY(), 
+			4, 6,
+			WidthSpriteSheet, 
+			HeightSpriteSheet, 
+			soldier->getScale(), 
+			soldier->getIndexY());
 	};
 
 	void dibujarSoldier(Graphics^ g, Bitmap^ ImgSoldier) {
 		soldier->dibujar(g, ImgSoldier);
 	};
 
-	void dibujarSoldierAtacando(Graphics^ g, Bitmap^ ImgSoldierAtacando) {
-		
-	};
-
 	void moverSoldierAnimacion(Direccion direccion, int widthScreen, int heightScreen) {
 		soldier->mover(direccion, widthScreen, heightScreen);
 	};  
 
-	void atacarSoldierAnimacion(Direccion direccion, int WidthSpriteSheet, int HeightSpriteSheet) {
-		if (direccion == Ninguno) return;
+	bool getSoldierAcasoEstaAtacando() {
+		return soldierAtacando->getAcasoSoldierEstaAtacando();
+	}
 
-		SoldierAtacando* soldierAtaque = crearSoldadoAtacando(WidthSpriteSheet, HeightSpriteSheet);
-		soldierAtaque->animarAtaque(direccion);
-
-		if (soldierAtaque->getAcasoAnimacionAtaqueAcabo()) delete soldierAtaque;
+	void dibujarSoldierAtacando(Graphics^ g, Bitmap^ ImgSoldierAtacando) {
+		soldierAtacando->dibujar(g, ImgSoldierAtacando);
 	};
+
+	void atacarSoldierAnimacion(int WidthSpriteSheet, int HeightSpriteSheet) {
+		soldierAtacando = crearSoldadoAtacando(WidthSpriteSheet, HeightSpriteSheet);
+	};
+	
+	void actualizarAtaque() {
+		soldierAtacando->animarAtaque();
+		if (!soldierAtacando->getAcasoSoldierEstaAtacando()) {
+			delete soldierAtacando;
+			soldierAtacando = nullptr;
+		}
+	};
+
+	bool soldierAtacandoExiste() { return soldierAtacando != nullptr; }
 
 private:
 	int widthScreen, heightScreen;
 
 	Soldier* soldier;
+	SoldierAtacando* soldierAtacando;
 };
 
